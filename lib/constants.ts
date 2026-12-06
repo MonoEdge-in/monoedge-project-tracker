@@ -184,6 +184,7 @@ export const PRODUCT_TOKENS: Record<Product, Token & { short: string }> = {
   "Business Brain": { color: "#9E2F4E", short: "B. Brain" },
   Internal: { color: "#1F6F4A", short: "Internal" },
   "Computer Vision": { color: "#5B45A8", short: "C. Vision" },
+  "Signal Analytics": { color: "#0B6E75", short: "Signal" },
 };
 
 /** @deprecated Use PRODUCT_TOKENS */

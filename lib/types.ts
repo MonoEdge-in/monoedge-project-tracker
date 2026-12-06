@@ -28,6 +28,7 @@ export const PRODUCTS = [
   "Business Brain",
   "Internal",
   "Computer Vision",
+  "Signal Analytics",
 ] as const;
 
 export type Status = (typeof STATUSES)[number];
