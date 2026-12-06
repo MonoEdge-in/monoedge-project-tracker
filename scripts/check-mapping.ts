@@ -108,6 +108,8 @@ check("product from sheet", parseProduct("Soch"), "Soch");
 check("product case insensitive", parseProduct("  business brain "), "Business Brain");
 check("internal product", parseProduct("internal"), "Internal");
 check("computer vision product", parseProduct("computer vision"), "Computer Vision");
+check("Signal Analytics from sheet", parseProduct("Signal Analytics"), "Signal Analytics");
+check("Signal Analytics normalized", parseProduct(" signal  analytics "), "Signal Analytics");
 check("legacy functionality not a product", parseProduct("Product Functionality"), null);
 check("row number retained", real?.sheetRow, 2);
 
@@ -466,6 +468,23 @@ check(
     (i) => i.id,
   ),
   [],
+);
+const signalTask: WorkItem = {
+  ...handedOff,
+  id: "MON-10",
+  type: "Signal Analytics",
+};
+const signalRow = itemToRow(signalTask);
+check("Signal Analytics writes to column L", signalRow[11], "Signal Analytics");
+const signalWarnings: string[] = [];
+const savedSignal = rowToItem(signalRow, 10, signalWarnings);
+check("Signal Analytics survives a sheet round trip", savedSignal?.type, "Signal Analytics");
+check("Signal Analytics imports without warnings", signalWarnings, []);
+check(
+  "Signal Analytics filter excludes other products",
+  applyFilters([handedOff, signalTask], { ...EMPTY_FILTERS, types: ["Signal Analytics"] })
+    .map((i) => i.id),
+  ["MON-10"],
 );
 const a = { ...oldDone, id: "a", plannedDate: "2026-01-05", order: 1 };
 const b = { ...oldDone, id: "b", plannedDate: "2026-01-02", order: 2 };
